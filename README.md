@@ -2,7 +2,7 @@
 
 *Price Change Explainer, extended (Scenario 2)* · "Smarter Pricing. Better Decisions."
 
-**Author:** `<YOUR NAME>` · Capstone 1 · Licence: [MIT](LICENSE)
+**Author:** `Nurin Qistina Binti Zairil Anuar` · Capstone 1 · Licence: [MIT](LICENSE)
 
 Suppliers enter their new prices on a web page and **must give the reason** for each change. The item manager
 approves or rejects each submission. Procurement chooses a product and sees it re-costed with the approved prices,
