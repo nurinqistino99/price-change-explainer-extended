@@ -18,9 +18,10 @@
     "test": "vitest run",
     "backup": "node scripts/backup.mjs",
     "restore": "node scripts/restore.mjs",
-    "loadtest": "node scripts/loadtest.mjs"
+    "loadtest": "node scripts/loadtest.mjs",
+    "sample": "node scripts/make-sample.mjs",
+    "ailog": "node --env-file-if-exists=.env scripts/export-ai-log.mjs"
   },
-
   "overrides": {
     "tar": ">=8.0.2"
   },

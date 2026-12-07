@@ -66,3 +66,11 @@ describe('AI explanation', () => {
     expect(checkAnswer('Prices fell by 87% [S1].', payload).ok).toBe(false)
   })
 })
+
+describe('prompt file', () => {
+  it('prompts/explain_v1.txt is the prompt the server sends', async () => {
+    const { readFileSync } = await import('node:fs')
+    const { PROMPT, PROMPT_VERSION } = await import('../server/utils/ai')
+    expect(readFileSync(`prompts/${PROMPT_VERSION}.txt`, 'utf8').replace(/\r\n/g, '\n').trimEnd()).toBe(PROMPT.trimEnd())
+  })
+})

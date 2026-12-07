@@ -1,0 +1,4 @@
+at,product,model,prompt_version,status,tokens_in,tokens_out,cost_usd,seconds
+2026-12-07T12:50:15.582Z,200001,gpt-6-luna,explain_v1,ok,459,550,0.000321,6.05
+2026-12-07T13:28:53.009Z,200001,gpt-6-luna,explain_v1,ok,504,377,0.000239,4.33
+2026-12-07T13:36:24.729Z,200001,gemini-3.5-flash-lite,explain_v1,ok,547,122,0.000116,2.09
