@@ -3,7 +3,7 @@
 Node.js 22.13 or later (24 LTS recommended), npm, Git. Docker for the production deployment.
 
 ```powershell
-git clone https://github.com/<YOUR-GITHUB>/price-change-explainer-extended.git
+git clone https://github.com/nurinqistino99/price-change-explainer-extended.git
 cd price-change-explainer-extended
 npm install                      # also runs `nuxt prepare`
 Copy-Item .env.example .env      # set DEMO_SEED=true and a DEMO_PASSWORD for local testing only

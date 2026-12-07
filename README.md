@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/9d2b916b-10ba-439b-b033-41dd99b2bfe3
 | Your company | Use |
 | --- | --- |
 | Ready to let suppliers submit prices and reasons on a web page, with approval | **This repository** (Scenario 2) |
-| Nothing changes: suppliers email prices, the item manager keeps the Excel price lists | **[price-change-explainer](https://github.com/<YOUR-GITHUB>/price-change-explainer)** (Scenario 1) |
+| Nothing changes: suppliers email prices, the item manager keeps the Excel price lists | **[price-change-explainer](https://github.com/nurinqistino99/price-change-explainer)** (Scenario 1) |
 
 ## The problem
 
