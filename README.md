@@ -9,11 +9,9 @@ approves or rejects each submission. Procurement chooses a product and sees it r
 compared with today's SAP cost and last year's BOM, with an AI summary of **why** it changed, every reason linked
 to the submission (supplier and date) it came from.
 
-> **Demo video (3 min):** `
+## Demo video
 
 https://github.com/user-attachments/assets/9d2b916b-10ba-439b-b033-41dd99b2bfe3
-
-`
 
 ## Which scenario fits you?
 
@@ -30,7 +28,56 @@ captured **when the price is entered**, by the supplier, checked by the item man
 takes seconds. The legacy SAP system is never written to and its database is never touched: the system imports
 the exported files (read only) and produces a file the item manager uses to update SAP.
 
-## Run it (production build)
+## Install and use (Windows 10 and 11, 64-bit)
+
+**Download, run, install, use.** No Node.js, Docker, terminal or database to set up: everything is inside one installer.
+
+1. **Download** `NovariaInsight-Setup-<version>.exe` from the
+   [Releases page](https://github.com/nurinqistino99/price-change-explainer-extended/releases/latest).
+2. **Run it.** The installer is not code-signed, so Windows may show "Windows protected your PC": click
+   **More info**, then **Run anyway**. Click Next, Finish. A Start menu and (optional) desktop shortcut are created.
+3. **Open** *Novaria Insight* from the Start menu or the desktop. A small window opens; keep it open while you use
+   the system and close it to stop the system. Your browser opens the system on `127.0.0.1` (this computer only).
+4. **First time only:** a pop-up asks for
+   - your **AI service key** (press **Test key**; **Save and start** stays off until the key is accepted). The key is
+     yours and the AI service charges your account: about **USD 0.000225 per question** with gpt-6-luna
+     (`submission/cost_estimate.md`). Model and service address are under *Advanced*.
+   - the **folder with the SAP export files** and the **folder with the company's Excel files** (Browse…; the pop-up
+     says what it found), **or** tick **Use sample data**.
+   Then create the **first administrator** with your own password (there is no default password).
+5. **Use it.** The administrator creates the accounts. A supplier signs in and submits a new price with its reason,
+   the item manager approves it, and procurement chooses a product and reads why its cost changed.
+
+![First-run pop-up](docs/screenshots/setup.png)
+
+**Try it with the sample data.** The sample holds one product, **200001 RICE COOKER 1.8L**, and, in sample mode only,
+four demonstration accounts with the password `Demo-Password-2026`: `sinar` and `dongguan` (suppliers), `manager`
+(item manager) and `buyer` (procurement). First question: sign in as `sinar`, submit 13.00 MYR for
+**100018 AIR FRYER BASKET** from 2027-01-01 with a reason; sign in as `manager` and approve it; sign in as `buyer`,
+choose **200001** with the date **2027-01-01**: it is re-costed at **61.8055 MYR** (SAP today 61.6005, last year 58.0214)
+with the supplier's reason. The sample uses its own database, so these accounts never appear with your real data.
+
+**Where your data lives:** `%APPDATA%\NovariaInsight\` holds `settings.json` (the key, model and folders),
+`pcx.sqlite` (accounts, submissions, audit trail; `pcx-sample.sqlite` in sample mode) and `logs\`. Nothing is
+written to the install folder or to the data folders you select. The system never connects to SAP.
+
+**Change the key or the folders:** close the system, then open **Novaria Insight settings** from the Start menu.
+After changing the folders, the administrator presses *Legacy data import → Run import now*.
+
+**Uninstall:** Windows Settings → Apps → *Novaria Insight* → Uninstall. You are asked whether to remove your data
+(settings with the key, database, logs) as well; the default is to keep it.
+
+**Troubleshooting**
+
+| Problem | What to do |
+| --- | --- |
+| The page does not open | Look at the small Novaria Insight window: it shows the address (`http://127.0.0.1:<port>/`); open it in your browser. If the window closed, the reason is in `%APPDATA%\NovariaInsight\logs\server.log`. |
+| Key rejected | Test key says "Key rejected by the AI service": create a new key at your AI provider, paste it again. "Could not reach the AI service": check the internet connection and, under *Advanced*, the service address. |
+| Port in use | Nothing to do: the system picks the next free port (3000, 3001, …) and opens it. |
+| Folder not accepted | The pop-up names what is missing: the export folder needs `SAP_EXPORT_COSTED_BOM.csv`, `SAP_EXPORT_PRICE_CONDITIONS.csv`, `SE16_LFA1.txt`, `SE16_TCURR.txt`; the company folder needs `Old Product Bom\` with the Excel sheets. Or tick **Use sample data**. |
+| Account locked after 5 wrong passwords | An administrator presses *Unlock* in the account list (or wait 15 minutes). There is no password reset yet; if the only administrator's password is lost, uninstall with "remove my data" and install again. |
+
+## Run it on a server (operators and developers)
 
 Needs **Node.js 22.13 or later** (tested with Node.js 24 and 26) or Docker. The database is SQLite built into
 Node.js; no database server.
@@ -158,6 +205,7 @@ until an SAP integration (IDoc or BAPI by the SAP team) replaces the manual entr
 
 ## Repository
 
-`pages/` the pages · `server/api/` the endpoints · `server/utils/` the logic (re-costing, workflow, AI, import) ·
-`server/db/migrations.ts` the schema · `tests/` the tests · `scripts/` backup, restore, load test ·
+`app/pages/` the pages · `server/api/` the endpoints · `server/utils/` the logic (re-costing, workflow, AI, import) ·
+`server/db/migrations.ts` the schema · `tests/` the tests · `scripts/` backup, restore, load test, sample cut, AI log export ·
+`installer/` Windows installer and first-run pop-up · `prompts/` the AI prompt · `logs/` the AI run log ·
 `sample_data/` small sample of the legacy files · `docs/` runbook and diagram · `submission/` evidence.

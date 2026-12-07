@@ -6,4 +6,4 @@ export default withNuxt({
     'vue/no-v-html': 'error', // supplier text must never be inserted as HTML
     '@typescript-eslint/no-explicit-any': 'off',
   },
-}).append({ ignores: ['.output/**', '.data/**', 'backups/**', 'sample_data/**'] })
+}).append({ ignores: ['.output/**', '.data/**', 'backups/**', 'sample_data/**', 'build/**', 'dist/**'] })

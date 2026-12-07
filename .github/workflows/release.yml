@@ -1,0 +1,45 @@
+# Builds the Windows installer when a version tag (v1.0.0, v1.1.0, ...) is pushed,
+# and attaches it to the GitHub Release of that tag.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install, lint, build and test (no AI cost)
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npm test
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          if ($version -notmatch '^\d') { $version = "0.0.0-dev" }
+          ./installer/build.ps1 -Version $version -SkipNpm
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/NovariaInsight-Setup-*.exe

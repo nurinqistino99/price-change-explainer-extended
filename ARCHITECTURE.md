@@ -9,8 +9,27 @@
 | SAP (SQL Server) and its EXPORT screen | Legacy, unchanged, **never connected to** | – |
 | `exports/` SAP downloads, `company_files/Old Product Bom` | Legacy files, read only | `SAP_EXPORT_COSTED_BOM.csv`, `SAP_EXPORT_PRICE_CONDITIONS.csv`, `SE16_LFA1.txt`, `SE16_MARA.txt`, `SE16_TCURR.txt`, `OldBOM_FY2025_*.xlsx` |
 | Nuxt app (pages + server routes) | New | `pages/`, `server/` |
-| SQLite database | New | `/data/pcx.sqlite` (Docker volume) |
+| SQLite database | New | `/data/pcx.sqlite` (Docker volume); `%APPDATA%\NovariaInsight\pcx.sqlite` when installed |
+| Launcher and first-run pop-up (installed system) | New | `installer/launcher/` |
 | Approved-price export | New, for the item manager to key into SAP | `approved_prices_for_SAP.csv` |
+
+## Two layouts
+
+| | Running from source / on a server | Installed on Windows (installer) |
+| --- | --- | --- |
+| Started by | `npm start` or `docker compose up` | Start menu shortcut → bundled `node\node.exe` running `launcher\launcher.mjs` |
+| Program | `.output/server/index.mjs` | `{install folder}\app\server\index.mjs` (same build), read only |
+| Settings | `.env` / container environment | `%APPDATA%\NovariaInsight\settings.json`, written by the first-run pop-up, passed to the server as environment variables by the launcher |
+| Database | `DB_PATH` (`/data/pcx.sqlite` in Docker) | `%APPDATA%\NovariaInsight\pcx.sqlite` (`pcx-sample.sqlite` in sample mode) |
+| Legacy files | `LEGACY_EXPORTS`, `LEGACY_COMPANY` | the two folders chosen in the pop-up, or `{install folder}\sample_data` |
+| Address | `PORT` (3000), behind an HTTPS reverse proxy | `127.0.0.1` only, first free port from 3000; the browser opens it |
+| Logs | stdout (JSON lines) | `%APPDATA%\NovariaInsight\logs\server.log`, `launcher.log` |
+
+The first-run pop-up is a small page served by the launcher on `127.0.0.1` (first free port from 8770) until the
+settings are saved. It accepts requests only from this computer with a `Host` of `127.0.0.1`/`localhost` and a
+per-run token, can only write `settings.json`, and returns the key only masked (last four characters). **Test key**
+calls `GET <service address>/models` once; **Save and start** is refused until that test passed. Folders are only
+listed, never changed.
 
 ## Path of one submission
 
@@ -50,4 +69,6 @@ Until then the procurement page shows SAP's cost and the re-costed cost side by 
 - **Access:** session cookie (httpOnly, sameSite=strict, secure behind HTTPS); every route checks the role;
   supplier data is filtered by the session's supplier code; mutating requests need the `X-Requested-With: pcx`
   header; rate limits; security headers.
-- **Settings:** environment variables only (`.env` locally, `env_file` in Docker).
+- **Settings:** environment variables only (`.env` locally, `env_file` in Docker). Installed system: the launcher
+  reads `%APPDATA%\NovariaInsight\settings.json` (outside the install folder, never in the repository, the installer
+  or a log) and passes the values to the server as environment variables; the browser never receives the key.
