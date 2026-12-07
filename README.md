@@ -126,7 +126,7 @@ Assumptions: product with 15 items, about 12 changed, 3 suppliers each; 40 submi
 | Compare with last year's BOM | 20 | 0 (re-costing, measured < 1 s) |
 | Open each item's price list, find the supplier remarks | 40 | 0 |
 | Chase suppliers for missing reasons | 10 | 0 (reason required at submission) |
-| Choose product, wait for the answer | – | 0.5 (measured `<fill in>` s with AI) |
+| Choose product, wait for the answer | – | 0.5 (measured 6.2 s with AI) |
 | Read, check, write the answer for the distributor | 10 | 5 |
 | **Total per question** | **85** | **5.5** |
 | Item manager, per submission: read email, type price and reason into Excel | 6 | 2 (review and approve on the page) |
