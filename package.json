@@ -1,0 +1,42 @@
+{
+  "name": "price-change-explainer-extended",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Supplier price submission system with approval workflow and AI explanation of product cost changes (Capstone 1, Scenario 2)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "start": "node --env-file-if-exists=.env .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs",
+    "loadtest": "node scripts/loadtest.mjs"
+  },
+
+  "overrides": {
+    "tar": ">=8.0.2"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "nuxt": "^4.1.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.4.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.30.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

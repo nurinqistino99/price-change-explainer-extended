@@ -1,0 +1,28 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, nodesep=0.35, ranksep=0.6, pad=0.3, label="Scenario 2: supplier price submission system - architecture and data flow", labelloc=t, fontsize=16];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10.5, color="#5b6470", fillcolor="#ffffff"];
+  edge [fontname="Helvetica", fontsize=9, color="#5b6470"];
+  subgraph cluster_legacy { label="LEGACY (unchanged; no database connection)"; style="rounded,filled"; fillcolor="#eef0f3"; color="#9aa0a8";
+    sap [label="SAP (SQL Server)\nEXPORT screen", fillcolor="#e1e4e8"];
+    exp [label="exports/ (read only)\nCOSTED_BOM · PRICE_CONDITIONS\nSE16 LFA1 · MARA · TCURR"];
+    old [label="company_files/Old Product Bom\n(last year's BOM, read only)"];
+    sap -> exp [label="writes files"];
+  }
+  subgraph cluster_app { label="NEW: Nuxt app (one Node.js process, Docker)"; style="rounded,filled"; fillcolor="#e7f1f2"; color="#0f5c63";
+    pages [label="Pages (Vue)\nsign-in · supplier form + history\nitem manager queue · procurement\nadministration"];
+    mw [label="server/middleware\nrequest id · log · headers\nsize + rate limit · session user"];
+    api [label="server/api/*\nrole check on every route\nzod validation"];
+    wf [label="utils/workflow.ts\npending → approved / rejected\nflag > limit · no duplicates"];
+    rc [label="utils/recost.ts\nre-cost with approved prices\nvs SAP and last year"];
+    ai [label="utils/ai.ts\ntimeout · retry · rate limit\ncost cap · answer check · fallback"];
+    imp [label="utils/importer.ts\nread-only import job\n(start-up / admin button)"];
+    db [label="SQLite on volume /data\nmigrations · exact decimals\naudit_log (append only)", shape=cylinder, fillcolor="#fff6d8"];
+  }
+  out [label="approved_prices_for_SAP.csv\n(item manager enters in SAP)", fillcolor="#fff6d8"];
+  llm [label="AI service\n(OpenAI-compatible)", fillcolor="#fde8e4", color="#a3321f"];
+  users [label="Suppliers · item managers\nprocurement · admin\n(browser, HTTPS via reverse proxy)", shape=ellipse];
+  users -> pages -> mw -> api;
+  api -> wf -> db; api -> rc -> db; api -> ai; ai -> llm [label="server only\nkey never in browser", color="#a3321f"];
+  exp -> imp [label="read"]; old -> imp [label="read"]; imp -> db;
+  api -> out [label="export"]; out -> sap [label="item manager keys in\n(SAP stays in step)", style=dashed];
+}

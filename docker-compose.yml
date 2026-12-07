@@ -1,0 +1,19 @@
+# docker compose up -d   (settings come from .env; see .env.example and docs/runbook.md)
+services:
+  app:
+    build: .
+    image: price-change-explainer-extended:1.0.0
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      DB_PATH: /data/pcx.sqlite
+      LEGACY_EXPORTS: /legacy/exports
+      LEGACY_COMPANY: /legacy/company_files
+    volumes:
+      - pcx-data:/data
+      # the legacy export folders, read only. Replace ./sample_data with your SAP export location.
+      - ${LEGACY_DIR:-./sample_data}:/legacy:ro
+volumes:
+  pcx-data:
