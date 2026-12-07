@@ -9,7 +9,11 @@ approves or rejects each submission. Procurement chooses a product and sees it r
 compared with today's SAP cost and last year's BOM, with an AI summary of **why** it changed, every reason linked
 to the submission (supplier and date) it came from.
 
-> **Demo video (3 min):** `<paste the GitHub video link here>`
+> **Demo video (3 min):** `
+
+https://github.com/user-attachments/assets/9d2b916b-10ba-439b-b033-41dd99b2bfe3
+
+`
 
 ## Which scenario fits you?
 
